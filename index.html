@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="pt-BR">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width,initial-scale=1" />
+		<title>Página Tecnológica - Carousel</title>
+		<style>
+			:root{
+				--white:#ffffff;
+				--rosa:#ffd7ec; /* claro */
+				--pink:#ff0088; /* detalhes */
+				--text:#1a1a1a;
+			}
+
+			/* Reset básico */
+			*{box-sizing:border-box;margin:0;padding:0}
+			html,body{height:100%}
+			body{
+				font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+				color:var(--text);
+				background: linear-gradient(180deg,var(--white) 0%, #fff7fb 100%);
+				-webkit-font-smoothing:antialiased;
+				-moz-osx-font-smoothing:grayscale;
+				display:flex;flex-direction:column;min-height:100vh;
+			}
+
+			/* Cabeçalho */
+			header{
+				display:flex;align-items:center;justify-content:space-between;
+				padding:18px 28px;background:linear-gradient(90deg, rgba(255,0,136,0.06), rgba(255,0,136,0.02));
+				border-bottom:2px solid rgba(255,0,136,0.06);
+			}
+			.brand{display:flex;align-items:center;gap:14px}
+			.logo{width:56px;height:56px;border-radius:12px;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,var(--pink),#ff66a3);box-shadow:0 6px 18px rgba(255,0,136,0.12);}
+			.logo svg{width:36px;height:36px;filter:drop-shadow(0 2px 6px rgba(255,0,136,0.12));}
+			h1{font-size:20px;color:var(--text);letter-spacing:0.4px}
+			.tagline{font-size:12px;color:#6b6b6b}
+
+			/* Conteúdo principal */
+			main{flex:1;display:flex;align-items:center;justify-content:center;padding:36px 20px}
+			.card{
+				width:100%;max-width:980px;border-radius:18px;background:linear-gradient(180deg,rgba(255,255,255,0.9),rgba(255,247,252,0.9));
+				box-shadow:0 20px 50px rgba(16,16,16,0.06);overflow:hidden;border:1px solid rgba(255,0,136,0.06)
+			}
+
+			/* Carousel */
+			.carousel{position:relative;overflow:hidden}
+			.slides{display:flex;transition:transform 0.6s cubic-bezier(.22,.9,.37,1)}
+			.slide{min-width:100%;position:relative;display:flex;align-items:center;justify-content:flex-start;padding:48px;gap:28px}
+			.slide .media{flex:1}
+			.slide img{width:100%;height:360px;object-fit:cover;border-radius:12px;display:block}
+			.slide .info{flex:1;max-width:420px}
+			.slide h2{font-size:26px;color:var(--text);margin-bottom:10px}
+			.slide p{color:#444;line-height:1.45}
+
+			/* Controles */
+			.controls{position:absolute;inset:0;pointer-events:none}
+			.btn{position:absolute;top:50%;transform:translateY(-50%);background:rgba(255,255,255,0.7);border:none;padding:10px;border-radius:10px;cursor:pointer;pointer-events:auto;box-shadow:0 6px 20px rgba(0,0,0,0.08);}
+			.btn:hover{background:var(--pink);color:white}
+			.btn.prev{left:14px}
+			.btn.next{right:14px}
+			.dots{position:absolute;left:50%;transform:translateX(-50%);bottom:14px;display:flex;gap:10px}
+			.dot{width:12px;height:12px;border-radius:99px;background:rgba(255,0,136,0.25);cursor:pointer;border:2px solid rgba(255,255,255,0.8)}
+			.dot.active{background:var(--pink);box-shadow:0 6px 18px rgba(255,0,136,0.18)}
+
+			/* Footer */
+			footer{background:linear-gradient(180deg,#fff 0%,var(--rosa) 100%);Padding:20px 28px;border-top:2px solid rgba(255,0,136,0.06)}
+			.footer-inner{max-width:980px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:20px}
+			.contact{color:#333}
+			.contact strong{color:var(--pink)}
+			.contact .small{display:block;color:#666;font-size:13px}
+
+			/* Responsividade */
+			@media (max-width:860px){
+				.slide{flex-direction:column}
+				.slide img{height:240px}
+				.slide .info{max-width:none}
+				header{padding:14px 16px}
+				.footer-inner{flex-direction:column;align-items:flex-start}
+			}
+		</style>
+	</head>
+	<body>
+		<header>
+			<div class="brand">
+				<div class="logo" aria-hidden="true">
+					<!-- logo SVG minimalista -->
+					<svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+						<rect x="4" y="4" width="40" height="40" rx="10" fill="white" opacity="0.08"/>
+						<path d="M12 32L20 16L36 12" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+						<circle cx="34" cy="34" r="5" fill="white" opacity="0.12"/>
+					</svg>
+				</div>
+				<div>
+					<h1>TechNova</h1>
+					<div class="tagline">Design tecnológico e soluções criativas</div>
+				</div>
+			</div>
+			<nav aria-label="principal">
+				<button style="background:var(--pink);color:white;border:none;padding:10px 14px;border-radius:10px;cursor:pointer">Contato</button>
+			</nav>
+		</header>
+
+		<main>
+			<section class="card" aria-roledescription="carousel">
+				<div class="carousel" id="carousel">
+					<div class="slides" id="slides">
+						<article class="slide" aria-hidden="false">
+							<div class="media">
+								<img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1200&q=80" alt="Computadores e códigos"/>
+							</div>
+							<div class="info">
+								<h2>Inovação em Software</h2>
+								<p>Construímos interfaces modernas com foco em performance e experiência do usuário. Combinação de estética tecnológica com usabilidade.</p>
+							</div>
+						</article>
+
+						<article class="slide" aria-hidden="true">
+							<div class="media">
+								<img src="https://images.unsplash.com/photo-1506702315536-dd8b83e2dcf9?auto=format&fit=crop&w=1200&q=80" alt="Design futurista"/>
+							</div>
+							<div class="info">
+								<h2>Design Futurista</h2>
+								<p>Linhas limpas, paleta rosa suave e detalhes pink para destacar chamadas importantes. Experiência visual que transmite inovação.</p>
+							</div>
+						</article>
+
+						<article class="slide" aria-hidden="true">
+							<div class="media">
+								<img src="https://images.unsplash.com/photo-1518779578993-ec3579fee39f?auto=format&fit=crop&w=1200&q=80" alt="Equipe colaborando"/>
+							</div>
+							<div class="info">
+								<h2>Equipe Colaborativa</h2>
+								<p>Profissionais multidisciplinares para levar seus projetos do conceito ao produto com velocidade e qualidade.</p>
+							</div>
+						</article>
+					</div>
+
+					<div class="controls">
+						<button class="btn prev" id="prev" aria-label="Anterior">‹</button>
+						<button class="btn next" id="next" aria-label="Próximo">›</button>
+						<div class="dots" id="dots" role="tablist" aria-label="Navegação de slides"></div>
+					</div>
+				</div>
+			</section>
+		</main>
+
+		<footer>
+			<div class="footer-inner">
+				<div class="contact">
+					<strong>Telefone:</strong> (11) 99999-9999
+					<span class="small">Horário: seg-sex 9:00 - 18:00</span>
+				</div>
+				<div class="contact">
+					<strong>Contato:</strong> Atendimento Comercial
+					<span class="small">Envie uma mensagem pelo nosso formulário</span>
+				</div>
+				<div class="contact">
+					<strong>Email:</strong> contato@technova.com
+					<span class="small">Resposta em até 48h</span>
+				</div>
+			</div>
+		</footer>
+
+		<script>
+			(function(){
+				const slidesEl = document.getElementById('slides');
+				const slides = Array.from(slidesEl.children);
+				const dotsEl = document.getElementById('dots');
+				const prevBtn = document.getElementById('prev');
+				const nextBtn = document.getElementById('next');
+				let idx = 0;
+				let timer = null;
+
+				function createDots(){
+					slides.forEach((_,i)=>{
+						const d = document.createElement('button');
+						d.className='dot';
+						d.setAttribute('aria-label','Ir para slide '+(i+1));
+						d.addEventListener('click',()=>goTo(i));
+						dotsEl.appendChild(d);
+					})
+					updateDots();
+				}
+
+				function updateDots(){
+					Array.from(dotsEl.children).forEach((d,i)=>{
+						d.classList.toggle('active', i===idx);
+					})
+				}
+
+				function show(){
+					slidesEl.style.transform = `translateX(-${idx*100}%)`;
+					slides.forEach((s,i)=> s.setAttribute('aria-hidden', i===idx? 'false':'true'));
+					updateDots();
+				}
+
+				function prev(){ idx = (idx-1+slides.length)%slides.length; show(); resetTimer(); }
+				function next(){ idx = (idx+1)%slides.length; show(); resetTimer(); }
+				function goTo(i){ idx = i%slides.length; show(); resetTimer(); }
+
+				prevBtn.addEventListener('click', prev);
+				nextBtn.addEventListener('click', next);
+
+				function resetTimer(){
+					if(timer) clearInterval(timer);
+					timer = setInterval(()=>{ idx = (idx+1)%slides.length; show(); }, 4500);
+				}
+
+				// keyboard
+				document.addEventListener('keydown',(e)=>{
+					if(e.key==='ArrowLeft') prev();
+					if(e.key==='ArrowRight') next();
+				})
+
+				// init
+				createDots();
+				show();
+				resetTimer();
+			})();
+		</script>
+	</body>
+</html>
+
